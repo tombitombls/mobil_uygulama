@@ -34,16 +34,8 @@ export function DataProvider({ children }) {
 
         // Gelen cevabı JSON'dan JavaScript nesnesine çeviriyoruz.
         const json = await response.json();
-
-        // GEÇİCİ: Verinin yapısını görmek için terminale yazdırıyoruz (ilk 800 karakter).
-        // Yapıyı öğrendikten sonra bu satırı sileceğiz.
-        console.log('VERI ORNEGI:', JSON.stringify(json).slice(0, 800));
-
-        // Veri doğrudan bir dizi mi, yoksa { characters: [...] } gibi bir nesnenin içinde mi?
-        // JSON'u görünce bu satırı kesinleştireceğiz.
-        const list = Array.isArray(json) ? json : json.characters;
-
-        setCharacters(list ?? []); // ?? : list undefined/null ise boş dizi kullan
+                // JSON doğrudan bir karakter dizisi, olduğu gibi state'e yazıyoruz.
+        setCharacters(json);
       } catch (err) {
         // İnternet yoksa, adres yanlışsa ya da yukarıda hata fırlattıysak buraya düşer.
         setError(err.message);

@@ -18,9 +18,10 @@ export const COLORS = {
 // Karakter kartındaki renkli zorluk etiketi için.
 // Anahtarlar JSON'daki zorluk değerleriyle AYNI yazılmalı (JSON'u görünce güncelleyeceğiz).
 export const DIFFICULTY_COLORS = {
-  Easy: '#3DD68C',   // Kolay - yeşil
-  Medium: '#F5B342', // Orta - sarı
-  Hard: '#E5484D',   // Zor - kırmızı
+  Kolay: '#3DD68C',     // yeşil
+  Orta: '#F5B342',      // sarı
+  Zor: '#FF8A3D',       // turuncu
+  'Çok Zor': '#E5484D', // kırmızı (adında boşluk olduğu için tırnak içinde)
 };
 
 // ---- STAT BAR RENKLERİ ----

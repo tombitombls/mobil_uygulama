@@ -15,11 +15,13 @@ import {
 import CharacterCard from '../components/CharacterCard';
 import { COLORS, RADIUS, SPACING } from '../constants/theme';
 import { useData } from '../context/DataContext';
+import { useTeam } from '../context/TeamContext';
 
 const ALL_ROLES = 'Tümü'; // Filtre kapalıyken seçili olan buton
 
 export default function CharacterListScreen({ navigation }) {
   const { characters, loading, error } = useData();
+    const { isInTeam } = useTeam(); // Karakter takımda mı diye sormak için
 
   const [search, setSearch] = useState('');                    // Arama kutusundaki yazı
   const [selectedRole, setSelectedRole] = useState(ALL_ROLES); // Seçili rol
@@ -99,6 +101,7 @@ export default function CharacterListScreen({ navigation }) {
         keyExtractor={(item) => String(item.id)} // Her satırın benzersiz anahtarı (yazı olmalı)
         renderItem={({ item }) => (              // Her karakter için bir kart çiz
           <CharacterCard
+                      inTeam={isInTeam(item.id)}
             character={item}
             onPress={() => navigation.navigate('Detail', { id: item.id })} // Yalnızca id
           />
